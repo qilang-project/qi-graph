@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: qi test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout qi-graph
+        uses: actions/checkout@v4
+        with:
+          path: qi-graph
+
+      - name: Checkout workspace dependencies
+        run: |
+          git clone --depth 1 https://github.com/qilang-project/qi-kv.git qi-kv
+          git clone --depth 1 https://github.com/qilang-project/qi-test.git qi-test
+          git clone --depth 1 https://github.com/qilang-project/qi-cli.git qi-cli
+          cat > qi工作区.toml << 'EOF'
+          [包]
+          Graph = "./qi-graph"
+          KV = "./qi-kv"
+          测试 = "./qi-test"
+          CLI = "./qi-cli"
+          EOF
+
+      - name: Setup Qi toolchain
+        uses: qilang-project/qi/.github/actions/setup-qi@main
+
+      - name: Run pure-Qi test suites
+        working-directory: qi-graph
+        run: |
+          qi --version
+          qi test 测试
+
+      - name: Verify examples & CLI compile
+        working-directory: qi-graph
+        run: |
+          for f in 示例/*.qi 命令行/*.qi; do
+            qi check "$f"
+          done
