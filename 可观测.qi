@@ -697,6 +697,8 @@
     J.设置布尔(根, "healthy", 健康);
     J.设置整数(根, "nodes", 实际节点数);
     J.设置整数(根, "edges", 实际边数);
+    J.设置整数(根, "node_count", 实际节点数);
+    J.设置整数(根, "edge_count", 实际边数);
     J.设置整数(根, "kv_keys", 键数(图));
     J.设置整数(根, "isolated_nodes", 孤立数);
     J.设置整数(根, "min_degree", 最小度);
