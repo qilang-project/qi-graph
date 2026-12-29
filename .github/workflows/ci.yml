@@ -27,7 +27,7 @@ jobs:
           git clone --depth 1 https://github.com/qilang-project/qi-test.git qi-test
           git clone --depth 1 https://github.com/qilang-project/qi-cli.git qi-cli
           cat > qi工作区.toml << 'EOF'
-          [包]
+          [覆盖]
           Graph = "./qi-graph"
           KV = "./qi-kv"
           测试 = "./qi-test"
